@@ -115,11 +115,76 @@ echo "10. Current Date"
 date
 echo ""
 
-# Step 11: DNS Haiku
-echo "11. DNS Haiku"
-echo "   Three things are certain:"
-echo "   Death, taxes and lost data."
-echo "   Guess which has occurred."
+# Step 11: Automatic Haiku Generator (5-7-5 syllables)
+echo ""
+echo "11. Network Haiku"
+
+# Random function (works without shuf)
+rand() {
+  od -An -N2 -tu2 /dev/urandom 2>/dev/null | tr -d ' ' | awk -v m="$1" '{print $1 % m}'
+}
+
+pick() {
+  LIST="$1"
+  COUNT=$(echo "$LIST" | wc -l)
+  INDEX=$(rand "$COUNT")
+  echo "$LIST" | sed -n "$((INDEX+1))p"
+}
+
+# Word banks by syllables
+ONE_SYL=$(cat <<EOF
+packets
+pings
+routes
+switch
+ports
+logs
+cloud
+nodes
+bits
+frames
+EOF
+)
+
+TWO_SYL=$(cat <<EOF
+router
+server
+gateway
+packet
+latency
+network
+firewall
+proxy
+subnet
+signal
+EOF
+)
+
+THREE_SYL=$(cat <<EOF
+internet
+datacenter
+monitoring
+automation
+connectivity
+EOF
+)
+
+# Build syllable lines
+build5() {
+  echo "$(pick "$TWO_SYL") $(pick "$ONE_SYL") $(pick "$TWO_SYL")"
+}
+
+build7() {
+  echo "$(pick "$THREE_SYL") $(pick "$TWO_SYL") $(pick "$TWO_SYL")"
+}
+
+LINE1=$(build5)
+LINE2=$(build7)
+LINE3=$(build5)
+
+echo "   $LINE1"
+echo "   $LINE2"
+echo "   $LINE3"
 echo ""
 
 echo "===== Diagnostics Complete ====="
